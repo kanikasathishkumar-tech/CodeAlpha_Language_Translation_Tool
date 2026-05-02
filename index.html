@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LinguaFlow — Language Translation Tool</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="wrapper">
+
+    <header>
+      <div class="logo-tag">CodeAlpha · AI Internship · Task 1</div>
+      <h1>LinguaFlow</h1>
+      <p>Translate text across 100+ languages instantly</p>
+    </header>
+
+    <!-- Language Selectors -->
+    <div class="lang-row">
+      <div class="lang-select-wrap">
+        <span class="lang-label">Source Language</span>
+        <select id="sourceLang"></select>
+      </div>
+
+      <button class="swap-btn" onclick="swapLanguages()" title="Swap languages">⇄</button>
+
+      <div class="lang-select-wrap">
+        <span class="lang-label">Target Language</span>
+        <select id="targetLang"></select>
+      </div>
+    </div>
+
+    <!-- Text Areas -->
+    <div class="areas-grid">
+
+      <!-- Input -->
+      <div class="area-card">
+        <div class="area-header">
+          <span>Input Text</span>
+          <span class="char-count" id="charCount">0 / 500</span>
+        </div>
+        <textarea
+          id="inputText"
+          placeholder="Type or paste your text here..."
+          maxlength="500"
+          oninput="updateCharCount()"
+          onkeydown="handleKeyDown(event)">
+        </textarea>
+        <div class="area-footer">
+          <button class="icon-btn" onclick="clearInput()">✕ Clear</button>
+          <button class="icon-btn" onclick="speakText('input')">🔊 Listen</button>
+        </div>
+      </div>
+
+      <!-- Output -->
+      <div class="area-card">
+        <div class="area-header">
+          <span>Translation</span>
+          <span class="char-count" id="detectedLang"></span>
+        </div>
+        <div class="output-area" id="outputText">
+          <span class="output-placeholder">Translation will appear here…</span>
+        </div>
+        <div class="area-footer">
+          <button class="icon-btn" id="copyBtn" onclick="copyTranslation()" disabled>📋 Copy</button>
+          <button class="icon-btn" id="ttsOutputBtn" onclick="speakText('output')" disabled>🔊 Listen</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button class="clear-btn" onclick="clearAll()">Clear All</button>
+      <button class="translate-btn" id="translateBtn" onclick="translateText()">Translate →</button>
+    </div>
+
+    <div class="status-bar info" id="statusBar">Press Ctrl+Enter to translate quickly</div>
+
+    <footer>
+      Built with <span>MyMemory Translation API</span> · LinguaFlow © 2025
+    </footer>
+
+  </div>
+
+  <script src="languages.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
